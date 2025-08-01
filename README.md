@@ -1,80 +1,44 @@
-# Jr Backend Engineer Code Challenge
+# ChuckNorrys App
 
-- **Estimated time:** 20 minutes
-- **Difficulty:** Junior
-- **Suggested stack:** Any (NodeJS, Python, Ruby, Go, etc.)
+## Overview
+ChuckNorrys App is a simple PHP application that displays a dropdown menu populated with categories. The application is designed to run in a Docker container for easy setup and deployment.
 
-### Your goal:
+## Project Structure
+```
+chucknorrisapp
+├── src
+│   ├── index.php        # Main entry point of the PHP application
+│   └── funciones.php    # Contains the function to fetch categories
+├── Dockerfile           # Instructions to build the Docker image
+├── docker-compose.yml   # Defines services and configurations for Docker
+└── README.md            # Documentation for the project
+```
 
-Build a backend application that
-exposes the endpoints described below, consumes data from the specified public APIs and returns the responses also described below.
+## Requirements
+- Docker
+- Docker Compose
 
-#### Context: 
-The Chuck Norris API lets you retrieve random jokes, category-specific jokes, search for jokes
-by keyword, and even personalize jokes with usernames. The original app even predates Slack!
-But for this challenge, we'll focus only on two endpoints.
+## Setup Instructions
+1. Clone the repository to your local machine.
+2. Navigate to the project directory:
+   ```
+   cd testapp
+   ```
+3. Build the Docker image:
+   ```
+   docker-compose build
+   ```
+4. Start the application:
+   ```
+   docker-compose up
+   ```
+5. Access the application in your web browser at `http://localhost:500`.
 
-### Requirements
+6. call at http://localhost:500/funciones.php fot get a categories from jokes
 
-#### Expose your app through the port `5000`.
+7. call at http://localhost:500/funciones.php?category=SelectedCategory for get a json joke
 
-1. GET `/categories`
+8. The index is a test in local
 
-Returns a list of the available joke categories.
-
-Internally calls:
-https://api.chucknorris.io/jokes/categories
-
-Expected response:
-
-`
-[
-    "A", 
-    "List", 
-    "Of", 
-    "Jokes", 
-    "Categories"
-]
-`
-
-2. GET `joke/{category}`
-
-Returns a random joke from the specified category.
-
-Internally calls:
-https://api.chucknorris.io/jokes/random?category={category}
-
-Expected response:
-
-`{
-    "id" : "requestId",
-    "url" : "publicApiUrl",
-    "category": "TheCategoryReceived",
-    "value" : "The joke in string"
-}`
-
-#### We expect that you...
-
-* Use clear, clean code.
-* Handle edge cases (e.g. invalid category).
-* Return meaningful HTTP status codes.
-* No need for persistence or authentication.
-
-#### Bonus (Optional)
-
-If you finish early, consider adding:
-* A GET /search?query=term endpoint using:
-https://api.chucknorris.io/jokes/search?query=term
-* Validate that the provided category exists before requesting a joke.
-* Input validation & graceful error handling.
-* A README file with setup/run instructions.
-
-#### Evaluation Criteria
-* Functional correctness.
-* Code clarity and structure.
-* Error handling and edge case coverage.
-* Ability to consume and transform external APIs.
-* Code reusability and modularity (if applicable).
-
-### Submit your app
-To submit your app, simply create a new branch and commit your changes.
+## Usage
+Once the application is running, you will see a dropdown menu populated with categories. Select a category from the dropdown to interact with the application.
